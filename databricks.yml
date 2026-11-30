@@ -1,0 +1,75 @@
+bundle:
+  name: height-weight-mlops
+
+resources:
+  jobs:
+    height_weight_job:
+      name: height_weight_mlops_workflow
+
+      max_concurrent_runs: 1
+
+      tasks:
+
+        # Bronze ingestion
+        - task_key: bronze_ingestion
+          notebook_task:
+            notebook_path: ./src/01_bronze.py
+          max_retries: 0
+
+        # Silver transformation
+        - task_key: silver_transformation
+          depends_on:
+            - task_key: bronze_ingestion
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ./src/02_silver.py
+          max_retries: 0
+
+        # Gold transformation
+        - task_key: gold_transformation
+          depends_on:
+            - task_key: silver_transformation
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ./src/03_gold.py
+          max_retries: 0
+
+        # Model training and validation
+        - task_key: train_model
+          depends_on:
+            - task_key: gold_transformation
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ./src/04_train_model.py
+          max_retries: 0
+
+        # Model testing and quality gate
+        - task_key: evaluate_model
+          depends_on:
+            - task_key: train_model
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ./src/05_evaluate_model.py
+            base_parameters:
+              run_id: "{{tasks.train_model.values.run_id}}"
+          max_retries: 0
+
+        # Model registration
+        - task_key: register_model
+          depends_on:
+            - task_key: evaluate_model
+          run_if: ALL_SUCCESS
+          notebook_task:
+            notebook_path: ./src/06_register_model.py
+            base_parameters:
+              run_id: "{{tasks.evaluate_model.values.run_id}}"
+          max_retries: 0
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+    workspace:
+      host: https://dbc-435b5588-7b07.cloud.databricks.com
+      profile: ML_DEV

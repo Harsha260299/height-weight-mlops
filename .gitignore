@@ -1,0 +1,46 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Databricks local configuration and deployment state
+.databricks/
+.databrickscfg
+
+# VS Code local configuration
+.vscode/
+
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Source datasets
+data/
+
+# MLflow local artifacts
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Testing and build artifacts
+.pytest_cache/
+.coverage
+build/
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db

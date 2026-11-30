@@ -1,0 +1,14 @@
+{
+  "name": "weight-prediction-endpoint",
+  "config": {
+    "served_entities": [
+      {
+        "entity_name": "mlops.models.weight_prediction_model",
+        "entity_version": "5",
+        "workload_type": "CPU",
+        "workload_size": "Small",
+        "scale_to_zero_enabled": true
+      }
+    ]
+  }
+}
