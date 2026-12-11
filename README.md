@@ -198,7 +198,7 @@ mlops.models.weight_prediction_model
 
 It verifies registration readiness, loads the registered model, runs a four-row smoke test, and writes model metadata and metrics as tags. The script assigns the **`Champion` alias only if none exists**; it does not automatically replace an existing Champion. In the demonstrated environment, the serving configuration references **version 5**.
 
-## Optional: online serving
+## For online serving
 
 `serving_endpoint.json` contains an example Databricks Model Serving configuration:
 
